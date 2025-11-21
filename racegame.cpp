@@ -32,4 +32,64 @@ void Hare::move() {
     checkBounds();
 }
 
+Race::Race(int length) : tortoise(length), hare(length), trackLength(length) {
+    srand(static_cast<unsigned int>(time(0)));
+}
 
+void Race::runTurn() {
+    tortoise.move();
+    hare.move();
+}
+
+void Race::displayTrack() const {
+    int tPos = tortoise.getPosition();
+    int hPos = hare.getPosition();
+
+    cout << "|S";
+
+    for (int i = 1; i <= trackLength; ++i) {
+        if (i == tPos && i == hPos) {
+            cout << "OUCH!!!";
+            i += 6; 
+        } 
+        else if (i == tPos) {
+            cout << "T";
+        } 
+        else if (i == hPos) {
+            cout << "H";
+        } 
+        else {
+            cout << " ";
+        }
+    }
+
+    cout << "| Final" << endl;
+}
+
+
+bool Race::isFinished() const {
+    return tortoise.getPosition() >= trackLength || hare.getPosition() >= trackLength;
+}
+
+void Race::announceWinner() const {
+    if (tortoise.getPosition() >= trackLength && hare.getPosition() >= trackLength) {
+        cout << "IT'S A TIE!!!" << endl;
+    } else if (tortoise.getPosition() >= trackLength) {
+        cout << "TORTOISE WINS!!!" << endl;
+    } else { 
+        cout << "HARE WINS!!!" << endl;
+    }
+}
+
+void Race::start() {
+    cout << "BANG !!!!! AND THEY'RE OFF !!!!!" << endl;
+    
+    displayTrack();
+    
+    while (!isFinished()) {
+        runTurn();
+        displayTrack();
+        this_thread::sleep_for(chrono::milliseconds(200)); 
+    }
+    announceWinner();
+}

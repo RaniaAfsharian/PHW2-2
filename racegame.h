@@ -48,3 +48,20 @@ public:
     int getPosition() const { return position; }
 };
 
+class Race {
+private:
+    Tortoise tortoise;
+    Hare hare;
+    const int trackLength;
+
+    void runTurn();
+    void displayTrack() const;
+    bool isFinished() const;
+    void announceWinner() const;
+
+public:
+    Race(int length);
+    void start(); 
+};
+
+#endif 
